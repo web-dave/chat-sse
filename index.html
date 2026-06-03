@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <title>SSE Chat</title>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar panel">
+        <div class="brand">
+          <p class="eyebrow">Realtime</p>
+          <h1>SSE Chat</h1>
+        </div>
+
+        <div class="profile-card">
+          <label for="username">Your name</label>
+          <div class="profile-row">
+            <input
+              id="username"
+              type="text"
+              maxlength="30"
+              placeholder="e.g. Dave"
+            />
+            <button id="connectBtn" type="button">Connect</button>
+          </div>
+          <p id="connectionStatus" class="status">Offline</p>
+        </div>
+
+        <section class="users-card">
+          <div class="users-header">
+            <h2>Known users</h2>
+            <span id="userCount">0</span>
+          </div>
+          <ul id="userList" class="users-list"></ul>
+        </section>
+      </aside>
+
+      <main class="chat panel">
+        <header class="chat-topbar">
+          <h2>Room feed</h2>
+          <span id="streamMeta" class="stream-meta"
+            >Waiting for connection</span
+          >
+        </header>
+
+        <section id="chatContainer" class="chat-container"></section>
+
+        <div id="messageForm" class="input-area">
+          <input
+            id="messageInput"
+            type="text"
+            maxlength="500"
+            placeholder="Write a message and hit Enter"
+            required
+          />
+          <button id="sendBtn" class="send" type="button">Send</button>
+        </div>
+      </main>
+    </div>
+
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+    <template id="messageTemplate">
+      <article class="message">
+        <div class="message-meta">
+          <span class="message-sender"></span>
+          <time class="message-time"></time>
+        </div>
+        <p class="message-content"></p>
+      </article>
+    </template>
+
+    <template id="userTemplate">
+      <li class="user-pill"></li>
+    </template>
+
+    <script src="script.js"></script>
+  </body>
+</html>
